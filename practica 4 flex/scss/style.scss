@@ -1,0 +1,284 @@
+// PRACTICA 4 - FLEXBOX (mobile first)
+// primero las variables y luego los mixins (el orden importa)
+@import 'variables';
+@import 'mixin';
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 16px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+// ---------- HEADER ----------
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+
+    .logo {
+        height: 50px;
+    }
+
+    .carrito {
+        position: relative;
+
+        i {
+            font-size: 35px;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .carInterior {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            width: 320px;
+            max-width: 90vw;
+            background-color: white;
+            padding: 10px;
+            z-index: 10;
+
+            ul {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+
+                li {
+                    text-align: left;
+
+                    h2 {
+                        font-size: 16px;
+                        text-align: center;
+                    }
+
+                    img {
+                        width: 100px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                    }
+                }
+            }
+
+            .vaciar {
+                width: 100%;
+                margin-top: 10px;
+                padding: 8px;
+                background-color: $morado;
+                color: white;
+                border: none;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: $moradoOscuro;
+                }
+            }
+        }
+
+        &:hover .carInterior {
+            display: block;
+        }
+    }
+}
+
+// ---------- HERO ----------
+.course_hero {
+    background-image: url(../../img/hero.jpg);
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .principal {
+        color: white;
+
+        h1 {
+            font-size: 40px;
+            font-weight: normal;
+        }
+
+        p {
+            margin: 20px 0;
+        }
+
+        .buscador {
+            display: flex;
+            width: 100%;
+
+            @include tablet {
+                width: 350px;
+            }
+
+            input {
+                flex: 1;
+                height: 38px;
+                padding-left: 5px;
+                border: none;
+            }
+
+            button {
+                width: 40px;
+                border: none;
+                background-color: $gris;
+                background-image: url(../../img/lupa.png);
+                background-repeat: no-repeat;
+                background-position: center;
+            }
+        }
+    }
+}
+
+// ---------- MENU (info) ----------
+.info {
+    background: linear-gradient(to right, $morado, $rojo);
+    padding: 20px 0;
+
+    .granIcon {
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+
+        @include escritorio {
+            flex-direction: row;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+
+            @include escritorio {
+                flex: 1;
+                margin: 0;
+            }
+
+            img {
+                width: 45px;
+            }
+
+            p {
+                flex: 1;
+                text-align: center;
+                color: white;
+                font-size: 14px;
+            }
+        }
+    }
+}
+
+// ---------- CURSOS ----------
+.h1Articulo {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.cursos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $margen;
+
+    .curso {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid $gris;
+
+        width: calc((100% - #{$margen}) / 2);
+
+        @include tablet {
+            width: calc((100% - #{$margen * 2}) / 3);
+        }
+
+        @include escritorio {
+            width: calc((100% - #{$margen * 3}) / 4);
+        }
+
+        .imagenArt {
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 17px;
+            padding: 10px 10px 0 10px;
+        }
+
+        p {
+            padding: 10px 10px 0 10px;
+        }
+
+        .estrella {
+            width: 80px;
+            margin: 10px;
+        }
+
+        div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            p:last-child {
+                font-weight: bold;
+                font-size: 20px;
+            }
+        }
+
+        .btnArt {
+            margin: auto 10px 10px 10px;
+            padding: 8px;
+            background-color: $azul;
+            color: white;
+            border: none;
+            cursor: pointer;
+
+            &:hover {
+                background-color: $azulOscuro;
+            }
+        }
+    }
+}
+
+// ---------- FOOTER ----------
+footer {
+    background-color: #111;
+    color: white;
+    padding: 20px 0;
+    margin-top: 20px;
+
+    .fArt {
+        display: flex;
+        flex-direction: column;
+
+        @include escritorio {
+            flex-direction: row;
+        }
+
+        section {
+            width: 100%;
+            text-align: left;
+
+            @include escritorio {
+                width: 50%;
+            }
+
+            p {
+                font-size: 14px;
+                line-height: 19px;
+            }
+        }
+    }
+}

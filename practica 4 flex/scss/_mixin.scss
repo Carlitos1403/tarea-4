@@ -1,0 +1,13 @@
+// MIXIN PARA TABLET
+@mixin tablet {
+    @media screen and (min-width: $tablet) {
+        @content;
+    }
+}
+
+// MIXIN PARA ESCRITORIO
+@mixin escritorio {
+    @media screen and (min-width: $escritorio) {
+        @content;
+    }
+}

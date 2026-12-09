@@ -1,0 +1,308 @@
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-size: 16px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  height: 70px;
+}
+header .logo {
+  height: 50px;
+}
+header .carrito {
+  position: relative;
+}
+header .carrito i {
+  font-size: 35px;
+  color: #777;
+  cursor: pointer;
+}
+header .carrito .carInterior {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 35px;
+  width: 320px;
+  max-width: 90vw;
+  background-color: white;
+  padding: 10px;
+  z-index: 10;
+}
+header .carrito .carInterior ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+header .carrito .carInterior ul li {
+  text-align: left;
+}
+header .carrito .carInterior ul li h2 {
+  font-size: 16px;
+  text-align: center;
+}
+header .carrito .carInterior ul li img {
+  width: 100px;
+}
+header .carrito .carInterior ul li p {
+  font-size: 14px;
+}
+header .carrito .carInterior .vaciar {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #7b2358;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+header .carrito .carInterior .vaciar:hover {
+  background-color: #53183c;
+}
+header .carrito:hover .carInterior {
+  display: block;
+}
+
+.course_hero {
+  background-image: url(../../img/hero.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 400px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.course_hero .principal {
+  color: white;
+}
+.course_hero .principal h1 {
+  font-size: 40px;
+  font-weight: normal;
+}
+.course_hero .principal p {
+  margin: 20px 0;
+}
+.course_hero .principal .buscador {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+}
+@media screen and (min-width: 480px) {
+  .course_hero .principal .buscador {
+    width: 350px;
+  }
+}
+.course_hero .principal .buscador input {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  height: 38px;
+  padding-left: 5px;
+  border: none;
+}
+.course_hero .principal .buscador button {
+  width: 40px;
+  border: none;
+  background-color: #ddd;
+  background-image: url(../../img/lupa.png);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.info {
+  background: -webkit-gradient(linear, left top, right top, from(#7b2358), to(#e05252));
+  background: linear-gradient(to right, #7b2358, #e05252);
+  padding: 20px 0;
+}
+.info .granIcon {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  list-style: none;
+}
+@media screen and (min-width: 768px) {
+  .info .granIcon {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
+}
+.info .granIcon li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin: 10px 0;
+}
+@media screen and (min-width: 768px) {
+  .info .granIcon li {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    margin: 0;
+  }
+}
+.info .granIcon li img {
+  width: 45px;
+}
+.info .granIcon li p {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  text-align: center;
+  color: white;
+  font-size: 14px;
+}
+
+.h1Articulo {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.cursos {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 16px;
+}
+.cursos .curso {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  border: 1px solid #ddd;
+  width: calc((100% - 16px) / 2);
+}
+@media screen and (min-width: 480px) {
+  .cursos .curso {
+    width: calc((100% - 32px) / 3);
+  }
+}
+@media screen and (min-width: 768px) {
+  .cursos .curso {
+    width: calc((100% - 48px) / 4);
+  }
+}
+.cursos .curso .imagenArt {
+  width: 100%;
+}
+.cursos .curso h2 {
+  font-size: 17px;
+  padding: 10px 10px 0 10px;
+}
+.cursos .curso p {
+  padding: 10px 10px 0 10px;
+}
+.cursos .curso .estrella {
+  width: 80px;
+  margin: 10px;
+}
+.cursos .curso div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.cursos .curso div p:last-child {
+  font-weight: bold;
+  font-size: 20px;
+}
+.cursos .curso .btnArt {
+  margin: auto 10px 10px 10px;
+  padding: 8px;
+  background-color: #35bfe8;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.cursos .curso .btnArt:hover {
+  background-color: #1d9fc7;
+}
+
+footer {
+  background-color: #111;
+  color: white;
+  padding: 20px 0;
+  margin-top: 20px;
+}
+footer .fArt {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media screen and (min-width: 768px) {
+  footer .fArt {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
+}
+footer .fArt section {
+  width: 100%;
+  text-align: left;
+}
+@media screen and (min-width: 768px) {
+  footer .fArt section {
+    width: 50%;
+  }
+}
+footer .fArt section p {
+  font-size: 14px;
+  line-height: 19px;
+}
